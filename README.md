@@ -21,7 +21,7 @@ latency — so the hybrid routing is visible, not just claimed.
 ## Tech
 
 - Vite + React 19 + TypeScript, Firebase JS SDK v13 (`firebase/ai`)
-- `getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE, inCloudParams: { model: 'gemini-2.5-flash' } })`
+- `getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE, inCloudParams: { model: 'gemini-3.8-flash' } })`
 - `model.initializeDeviceModel()` after a user gesture (Prepare button)
 - Firebase App Check (debug provider for local dev; reCAPTCHA v3 for hosted)
 - No other backends. Draft history lives in `localStorage`.
@@ -40,7 +40,7 @@ drafts) so the UI can be tested end to end. Connect Firebase to use real AI.
 ## Connect Firebase (required for the real app)
 
 1. Create a project at https://console.firebase.google.com (free, no billing
-   needed for text inference with `gemini-2.5-flash`).
+   needed for text inference with `gemini-3.8-flash`).
 2. In the console go to **AI Services > AI Logic > Get started**, choose the
    **Gemini Developer API** provider (free), and register a Web app.
 3. Copy `.env.example` to `.env` and fill in the six `VITE_FIREBASE_*` values

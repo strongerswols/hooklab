@@ -64,8 +64,10 @@ export type DeviceStatus =
   | 'unavailable'
   | 'error';
 
-/** Cloud model for the fallback and for Deep Polish. Free tier, no billing. */
-const CLOUD_MODEL = 'gemini-2.5-flash';
+/** Cloud model for the fallback and for Deep Polish. Free tier, no billing.
+ * 28 Nov 2026: gemini-2.5-flash is no longer available to new users
+ * (API returns NOT_FOUND, directing to gemini-3.8-flash). */
+const CLOUD_MODEL = 'gemini-3.8-flash';
 
 let hybridModel: GenerativeModel | null = null;
 let cloudModel: GenerativeModel | null = null;
