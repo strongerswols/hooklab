@@ -44,8 +44,8 @@ function EngineBadge({ engine, latencyMs }: { engine: string; latencyMs: number 
   }
   if (engine === 'cloud') {
     return (
-      <span className="badge badge-cloud" title="Answered by Gemini 2.5 Flash in the cloud">
-        ☁️ Cloud · Gemini 2.5 Flash · {latencyMs} ms
+      <span className="badge badge-cloud" title="Answered by Gemini 3.8 Flash in the cloud">
+        ☁️ Cloud · Gemini 3.8 Flash · {latencyMs} ms
       </span>
     );
   }
@@ -136,7 +136,7 @@ export default function App() {
     if (!result) return;
     const input: DraftInput = { topic, platform, tone, language };
     setBusy('polish');
-    setStatus('Polishing in the cloud (Gemini 2.5 Flash) — the heavy job goes to the bigger model.');
+    setStatus('Polishing in the cloud (Gemini 3.8 Flash) — the heavy job goes to the bigger model.');
     try {
       const res = await generateDeepPolish(input, result.kit);
       setResult(res);
@@ -292,7 +292,7 @@ export default function App() {
         <p className="hint">
           <strong>How hybrid works here:</strong> Quick Draft uses{' '}
           <code>PREFER_ON_DEVICE</code> — Gemini Nano on this device when available, cloud
-          fallback otherwise. Deep Polish uses <code>ONLY_IN_CLOUD</code> (Gemini 2.5 Flash)
+          fallback otherwise. Deep Polish uses <code>ONLY_IN_CLOUD</code> (Gemini 3.8 Flash)
           because the full kit needs the bigger model. Every answer shows which engine
           actually ran it.
         </p>

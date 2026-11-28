@@ -5,7 +5,7 @@
 // Quick Draft uses a hybrid model with InferenceMode.PREFER_ON_DEVICE:
 // the Firebase AI Logic SDK runs the prompt on Gemini Nano (on-device,
 // Chrome Prompt API) when the model is available, and falls back to the
-// cloud model (Gemini 2.5 Flash) otherwise. Deep Polish uses
+// cloud model (Gemini 3.8 Flash) otherwise. Deep Polish uses
 // InferenceMode.ONLY_IN_CLOUD because the full posting kit needs the
 // bigger cloud model.
 //
@@ -245,7 +245,7 @@ export async function generateQuickDraft(input: DraftInput): Promise<AiResult> {
     kit: parseKit(text),
     engine,
     latencyMs: Math.round(performance.now() - started),
-    modelLabel: engine === 'on-device' ? 'Gemini Nano (on-device)' : 'Gemini 2.5 Flash (cloud)',
+    modelLabel: engine === 'on-device' ? 'Gemini Nano (on-device)' : 'Gemini 3.8 Flash (cloud)',
   };
 }
 
@@ -262,6 +262,6 @@ export async function generateDeepPolish(input: DraftInput, draft: HookKit): Pro
     kit: parseKit(text),
     engine: 'cloud',
     latencyMs: Math.round(performance.now() - started),
-    modelLabel: 'Gemini 2.5 Flash (cloud)',
+    modelLabel: 'Gemini 3.8 Flash (cloud)',
   };
 }
